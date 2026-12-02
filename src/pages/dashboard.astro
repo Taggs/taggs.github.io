@@ -6,6 +6,8 @@
 import Layout from "../layouts/Layout.astro";
 import { dashboardProjects, substack } from "../data/dashboardProjects.mjs";
 import stats from "../data/dashboard-stats.json";
+// Written by scripts/substack-refresh.mjs on the VPS (Substack blocks CI).
+import substackStats from "../data/substack-stats.json";
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" });
@@ -32,7 +34,7 @@ const tiles = dashboardProjects.map((p: any) => {
 
 const brandFonts = [...new Set(tiles.map((t) => t.brand?.fonts).filter(Boolean))];
 
-const sub = (stats as { substack?: any }).substack;
+const sub: any = substackStats;
 const latestPublished = sub
   ? [sub.latestArticle, sub.latestNote].filter(Boolean).sort().at(-1)
   : null;
