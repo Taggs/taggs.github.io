@@ -5,9 +5,10 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  noindex?: boolean;
 }
 
-const { title = "Neil Taggart: side projects & other mischief" } = Astro.props;
+const { title = "Neil Taggart: side projects & other mischief", noindex = false } = Astro.props;
 
 const META = {
   description: "Neil Taggart builds things he probably doesn't have time for: truthscore.ai, SkyHunter, an Earth screensaver and a trading bot.",
@@ -24,10 +25,12 @@ const META = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={META.favicon} />
     <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={META.fonts} rel="stylesheet" />
+    <slot name="head" />
     <script is:inline>
       // Apply the saved theme before first paint to avoid a flash
       (() => {

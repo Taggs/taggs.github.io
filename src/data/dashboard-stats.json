@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-02T19:09:05.392Z",
+  "projects": {
+    "tradingbot": {
+      "url": "https://github.com/users/Taggs/projects/7",
+      "total": 111,
+      "ready": 1,
+      "inProgress": 4,
+      "inReview": 1,
+      "done": 93,
+      "bugs": 14,
+      "bugsDone": 13,
+      "statusDate": "2026-11-25T14:47:27Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T19:08:52.971Z"
+    },
+    "skyhunter": {
+      "url": "https://github.com/users/Taggs/projects/6",
+      "total": 111,
+      "ready": 28,
+      "inProgress": 11,
+      "inReview": 12,
+      "done": 50,
+      "bugs": 20,
+      "bugsDone": 11,
+      "statusDate": "2026-12-02T10:55:20Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T19:08:56.021Z"
+    },
+    "earth-ss2": {
+      "url": "https://github.com/users/Taggs/projects/10",
+      "total": 8,
+      "ready": 3,
+      "inProgress": 0,
+      "inReview": 0,
+      "done": 4,
+      "bugs": 4,
+      "bugsDone": 3,
+      "statusDate": "2026-12-02T19:02:13Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T19:08:56.507Z"
+    },
+    "truthscore": {
+      "url": "https://github.com/orgs/TruthScore/projects/1",
+      "total": 309,
+      "ready": 18,
+      "inProgress": 11,
+      "inReview": 5,
+      "done": 227,
+      "bugs": 78,
+      "bugsDone": 55,
+      "statusDate": "2026-11-24T22:05:06Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T19:09:01.478Z"
+    },
+    "verihome": {
+      "url": "https://github.com/orgs/VeriHome/projects/2",
+      "total": 129,
+      "ready": 0,
+      "inProgress": 15,
+      "inReview": 0,
+      "done": 69,
+      "bugs": 31,
+      "bugsDone": 25,
+      "statusDate": "2026-12-02T19:03:20Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T19:09:04.310Z"
+    }
+  },
+  "substack": {
+    "url": "https://heuristix.substack.com",
+    "articles": 32,
+    "latestArticle": "2026-11-29T13:34:36.936Z",
+    "notes": 17,
+    "latestNote": "2026-12-01T09:20:41.880Z",
+    "fetchedAt": "2026-12-02T19:09:05.392Z"
+  }
+}

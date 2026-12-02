@@ -6,6 +6,7 @@ import ThemeToggle from './ThemeToggle'
 const navigation = [
   { name: 'Building', href: '/#building' },
   { name: 'Writing', href: '/#writing' },
+  { name: 'Hobbies', href: '/dashboard/' },
   { name: 'Pro ↗', href: 'https://adaptive-online.com', target: '_blank', rel: 'noopener noreferrer' },
 ]
 
@@ -25,10 +26,13 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const handleNavClick = (e, href) => {
+    // Smooth-scroll only when the section is on this page; otherwise
+    // (e.g. from /dashboard) let the browser navigate to /#section.
     if (href.startsWith('/#')) {
+      const target = document.getElementById(href.substring(2))
+      if (!target) return
       e.preventDefault()
-      const elementId = href.substring(2)
-      document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth' })
+      target.scrollIntoView({ behavior: 'smooth' })
       setMobileMenuOpen(false)
     }
   }

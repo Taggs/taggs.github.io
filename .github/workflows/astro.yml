@@ -17,6 +17,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Daily rebuild so the /dashboard stats stay current (06:00 UTC)
+  schedule:
+    - cron: "0 6 * * *"
+
 # Default to read-only. The deploy job elevates its own permissions, so PR
 # builds never hold the Pages write or id-token credentials.
 permissions:
@@ -71,6 +75,15 @@ jobs:
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
         working-directory: ${{ env.BUILD_PATH }}
+      # Refresh /dashboard stats from the GitHub Projects boards. Skipped on
+      # PRs so PR code never sees the token; those builds use the committed
+      # snapshot. Fails soft: on any error the snapshot is kept.
+      - name: Fetch dashboard stats
+        if: github.event_name != 'pull_request'
+        run: node scripts/fetch-dashboard.mjs
+        working-directory: ${{ env.BUILD_PATH }}
+        env:
+          GH_PROJECTS_TOKEN: ${{ secrets.GH_PROJECTS_TOKEN }}
       - name: Build with Astro
         run: |
           ${{ steps.detect-package-manager.outputs.runner }} astro build \
