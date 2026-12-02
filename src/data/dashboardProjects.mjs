@@ -31,15 +31,38 @@ export const dashboardProjects = [
     owner: 'Taggs',
     ownerType: 'user',
     number: 10,
+    links: [{ label: 'Releases', href: 'https://github.com/Taggs/earth-ss2/releases' }],
   },
   {
     id: 'truthscore',
     title: 'TruthScore',
     description:
-      'A browser extension and mobile app that rates the journalistic quality of news articles. A council of LLMs scores each article, and the TruthScore server pulls the results together.',
+      "A browser extension and mobile app that rates the journalistic quality of news articles. Verity, TruthScore's own fine-tuned journalist AI, scores each article, with a council of five frontier LLMs as an independent check.",
     owner: 'TruthScore',
     ownerType: 'org',
     number: 1,
+    brand: {
+      site: 'https://truthscore.ai',
+      icon: '/icons/truthscore.svg',
+      eyebrow: 'The nutrition label for news',
+      // Space Grotesk / JetBrains Mono are already loaded site-wide.
+      vars: {
+        '--t-chrome': '#EEEFF2',
+        '--t-bg': '#FBFAF9',
+        '--t-text': '#16181D',
+        '--t-muted': '#6A7181',
+        '--t-faint': '#6A7181',
+        '--t-accent': '#E05D06',
+        '--t-border': '#DCDFE4',
+        '--t-chip': '#EEEFF2',
+        '--t-chip-border': 'transparent',
+        '--t-track': '#EEEFF2',
+        '--t-bar': '#E05D06',
+        '--t-font': "'Space Grotesk', system-ui, sans-serif",
+        '--t-radius': '0.75rem',
+        '--t-shadow': 'none',
+      },
+    },
   },
   {
     id: 'verihome',
@@ -49,6 +72,30 @@ export const dashboardProjects = [
     owner: 'VeriHome',
     ownerType: 'org',
     number: 2,
+    // Renders the tile as a "window" onto the product site, in its own styling.
+    brand: {
+      site: 'https://verihome.co.uk',
+      icon: '/icons/verihome.svg',
+      eyebrow: 'The property record layer',
+      fonts:
+        'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap',
+      vars: {
+        '--t-chrome': '#FFFFFF',
+        '--t-bg': '#F6F8FB',
+        '--t-text': '#041635',
+        '--t-muted': '#5A6B7E',
+        '--t-faint': '#5A6B7E',
+        '--t-accent': '#2787E6',
+        '--t-border': '#E4E9F0',
+        '--t-chip': '#FFFFFF',
+        '--t-chip-border': '#E4E9F0',
+        '--t-track': '#E4E9F0',
+        '--t-bar': 'linear-gradient(135deg, #47ABFF, #2787E6)',
+        '--t-font': "'Hanken Grotesk', system-ui, sans-serif",
+        '--t-radius': '18px',
+        '--t-shadow': '0 24px 60px -28px #0f1b2d66',
+      },
+    },
   },
 ];
 

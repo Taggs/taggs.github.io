@@ -30,6 +30,7 @@ const META = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={META.fonts} rel="stylesheet" />
+    <slot name="head" />
     <script is:inline>
       // Apply the saved theme before first paint to avoid a flash
       (() => {
