@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-02T16:54:06.916Z",
+  "projects": {
+    "tradingbot": {
+      "url": "https://github.com/users/Taggs/projects/7",
+      "total": 111,
+      "ready": 1,
+      "inProgress": 4,
+      "inReview": 1,
+      "done": 93,
+      "statusDate": "2026-11-25T14:47:27Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T16:53:59.483Z"
+    },
+    "skyhunter": {
+      "url": "https://github.com/users/Taggs/projects/6",
+      "total": 111,
+      "ready": 28,
+      "inProgress": 11,
+      "inReview": 12,
+      "done": 50,
+      "statusDate": "2026-12-02T10:55:20Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T16:54:00.833Z"
+    },
+    "earth-ss2": {
+      "url": "https://github.com/users/Taggs/projects/10",
+      "total": 8,
+      "ready": 3,
+      "inProgress": 0,
+      "inReview": 0,
+      "done": 4,
+      "statusDate": "2026-11-04T09:21:44Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T16:54:01.487Z"
+    },
+    "truthscore": {
+      "url": "https://github.com/orgs/TruthScore/projects/1",
+      "total": 309,
+      "ready": 18,
+      "inProgress": 11,
+      "inReview": 5,
+      "done": 227,
+      "statusDate": "2026-11-24T22:05:06Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T16:54:05.408Z"
+    },
+    "verihome": {
+      "url": "https://github.com/orgs/VeriHome/projects/2",
+      "total": 117,
+      "ready": 0,
+      "inProgress": 15,
+      "inReview": 0,
+      "done": 69,
+      "statusDate": "2026-12-01T19:04:57Z",
+      "statusSource": "activity",
+      "status": null,
+      "fetchedAt": "2026-12-02T16:54:06.916Z"
+    }
+  }
+}
