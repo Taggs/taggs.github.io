@@ -23,8 +23,11 @@ const toStyle = (vars: Record<string, string> = {}) =>
 
 const tiles = dashboardProjects.map((p: any) => {
   const s = (stats.projects as Record<string, any>)[p.id];
-  const pct = s && s.total > 0 ? Math.round((s.done / s.total) * 100) : 0;
-  return { ...p, s, pct };
+  // % complete excludes bugs: (done - bugs done) / (total - bugs).
+  const scopeTotal = s ? s.total - (s.bugs ?? 0) : 0;
+  const scopeDone = s ? s.done - (s.bugsDone ?? 0) : 0;
+  const pct = scopeTotal > 0 ? Math.round((scopeDone / scopeTotal) * 100) : 0;
+  return { ...p, s, pct, scopeTotal, scopeDone };
 });
 
 const brandFonts = [...new Set(tiles.map((t) => t.brand?.fonts).filter(Boolean))];
@@ -47,7 +50,7 @@ const latestPublished = sub
     </p>
 
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {tiles.map(({ title, description, links, brand, s, pct }) => {
+      {tiles.map(({ title, description, links, brand, s, pct, scopeTotal, scopeDone }) => {
         const host = brand && new URL(brand.site).host;
         return (
           <article class:list={["tile", brand && "tile-brand"]} style={toStyle(brand?.vars)}>
@@ -93,7 +96,7 @@ const latestPublished = sub
                   >
                     <div class="tile-bar h-full rounded-full" style={`width: ${pct}%`}></div>
                   </div>
-                  <p class="tile-faint mt-2 font-mono text-xs">{s.done} of {s.total} issues done</p>
+                  <p class="tile-faint mt-2 font-mono text-xs">{scopeDone} of {scopeTotal} issues done, excl. bugs</p>
 
                   <dl class="mt-5 grid grid-cols-3 gap-2 text-center">
                     {[

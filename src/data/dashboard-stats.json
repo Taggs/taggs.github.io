@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T17:58:06.176Z",
+  "generatedAt": "2026-12-02T19:09:05.392Z",
   "projects": {
     "tradingbot": {
       "url": "https://github.com/users/Taggs/projects/7",
@@ -8,10 +8,12 @@
       "inProgress": 4,
       "inReview": 1,
       "done": 93,
+      "bugs": 14,
+      "bugsDone": 13,
       "statusDate": "2026-11-25T14:47:27Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T17:57:57.145Z"
+      "fetchedAt": "2026-12-02T19:08:52.971Z"
     },
     "skyhunter": {
       "url": "https://github.com/users/Taggs/projects/6",
@@ -20,10 +22,12 @@
       "inProgress": 11,
       "inReview": 12,
       "done": 50,
+      "bugs": 20,
+      "bugsDone": 11,
       "statusDate": "2026-12-02T10:55:20Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T17:57:58.601Z"
+      "fetchedAt": "2026-12-02T19:08:56.021Z"
     },
     "earth-ss2": {
       "url": "https://github.com/users/Taggs/projects/10",
@@ -32,10 +36,12 @@
       "inProgress": 0,
       "inReview": 0,
       "done": 4,
-      "statusDate": "2026-12-02T17:45:33Z",
+      "bugs": 4,
+      "bugsDone": 3,
+      "statusDate": "2026-12-02T19:02:13Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T17:57:59.063Z"
+      "fetchedAt": "2026-12-02T19:08:56.507Z"
     },
     "truthscore": {
       "url": "https://github.com/orgs/TruthScore/projects/1",
@@ -44,22 +50,26 @@
       "inProgress": 11,
       "inReview": 5,
       "done": 227,
+      "bugs": 78,
+      "bugsDone": 55,
       "statusDate": "2026-11-24T22:05:06Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T17:58:03.924Z"
+      "fetchedAt": "2026-12-02T19:09:01.478Z"
     },
     "verihome": {
       "url": "https://github.com/orgs/VeriHome/projects/2",
-      "total": 117,
+      "total": 129,
       "ready": 0,
       "inProgress": 15,
       "inReview": 0,
       "done": 69,
-      "statusDate": "2026-12-01T19:04:57Z",
+      "bugs": 31,
+      "bugsDone": 25,
+      "statusDate": "2026-12-02T19:03:20Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T17:58:05.315Z"
+      "fetchedAt": "2026-12-02T19:09:04.310Z"
     }
   },
   "substack": {
@@ -68,6 +78,6 @@
     "latestArticle": "2026-11-29T13:34:36.936Z",
     "notes": 17,
     "latestNote": "2026-12-01T09:20:41.880Z",
-    "fetchedAt": "2026-12-02T17:58:06.176Z"
+    "fetchedAt": "2026-12-02T19:09:05.392Z"
   }
 }

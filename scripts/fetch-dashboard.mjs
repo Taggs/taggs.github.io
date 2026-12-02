@@ -29,6 +29,9 @@ query($login: String!, $number: Int!, $cursor: String) {
           status: fieldValueByName(name: "Status") {
             ... on ProjectV2ItemFieldSingleSelectValue { name }
           }
+          content {
+            ... on Issue { issueType { name } labels(first: 20) { nodes { name } } }
+          }
         }
       }
     }
@@ -48,9 +51,15 @@ async function gql(query, variables) {
   return json.data;
 }
 
+function isBug(content) {
+  if (content?.issueType?.name?.toLowerCase() === 'bug') return true;
+  return (content?.labels?.nodes ?? []).some((l) => l.name.toLowerCase() === 'bug');
+}
+
 async function fetchProject(p) {
   const query = QUERY.replace('OWNER_TYPE', p.ownerType === 'org' ? 'organization' : 'user');
-  const counts = { total: 0, ready: 0, inProgress: 0, inReview: 0, done: 0 };
+  // bugs / bugsDone let % complete exclude bugs (issue type "Bug" or a "bug" label).
+  const counts = { total: 0, ready: 0, inProgress: 0, inReview: 0, done: 0, bugs: 0, bugsDone: 0 };
   let cursor = null;
   let project;
 
@@ -68,6 +77,10 @@ async function fetchProject(p) {
       else if (status === 'in progress') counts.inProgress++;
       else if (status === 'in review') counts.inReview++;
       else if (status === 'done') counts.done++;
+      if (isBug(item.content)) {
+        counts.bugs++;
+        if (status === 'done') counts.bugsDone++;
+      }
     }
     cursor = project.items.pageInfo.hasNextPage ? project.items.pageInfo.endCursor : null;
   } while (cursor);
