@@ -52,6 +52,17 @@ export const dashboardProjects = [
   },
 ];
 
+// Substack: published article count comes from the publication archive;
+// Notes are counted across each listed profile (public Notes only).
+export const substack = {
+  title: 'Heuristix',
+  url: 'https://heuristix.substack.com',
+  noteProfiles: [
+    { id: 119906254, handle: 'neiltaggart' },
+    { id: 74583872, handle: 'heuristix1' },
+  ],
+};
+
 export function boardUrl(p) {
   return `https://github.com/${p.ownerType === 'org' ? 'orgs' : 'users'}/${p.owner}/projects/${p.number}`;
 }
