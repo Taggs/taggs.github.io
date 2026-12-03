@@ -4,12 +4,12 @@
 // Needs a token that can read the boards: GH_PROJECTS_TOKEN (classic PAT with
 // `read:project` and `repo` scopes). Locally:  GH_PROJECTS_TOKEN=$(gh auth token) node scripts/fetch-dashboard.mjs
 //
-// Also counts published Substack articles and Notes (public endpoints, no
-// login). Fails soft: with no token, or if a source can't be read, the last
-// saved stats are kept so the site still builds.
+// Fails soft: with no token, or if a board can't be read, the last saved
+// stats are kept so the site still builds. (Substack counts are refreshed
+// separately, from the VPS: see scripts/substack-refresh.mjs.)
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { dashboardProjects, boardUrl, substack } from '../src/data/dashboardProjects.mjs';
+import { dashboardProjects, boardUrl } from '../src/data/dashboardProjects.mjs';
 
 const OUT = new URL('../src/data/dashboard-stats.json', import.meta.url);
 const token = process.env.GH_PROJECTS_TOKEN;
@@ -62,6 +62,7 @@ async function fetchProject(p) {
   const counts = { total: 0, ready: 0, inProgress: 0, inReview: 0, done: 0, bugs: 0, bugsDone: 0 };
   let cursor = null;
   let project;
+  let unreadable = 0;
 
   do {
     const data = await gql(query, { login: p.owner, number: p.number, cursor });
@@ -72,6 +73,7 @@ async function fetchProject(p) {
       // Count issues only (including draft issues); skip pull requests.
       if (item.isArchived || !['ISSUE', 'DRAFT_ISSUE'].includes(item.type)) continue;
       counts.total++;
+      if (item.type === 'ISSUE' && !item.content) unreadable++;
       const status = item.status?.name?.trim().toLowerCase();
       if (status === 'ready') counts.ready++;
       else if (status === 'in progress') counts.inProgress++;
@@ -85,6 +87,13 @@ async function fetchProject(p) {
     cursor = project.items.pageInfo.hasNextPage ? project.items.pageInfo.endCursor : null;
   } while (cursor);
 
+  if (unreadable) {
+    console.warn(
+      `[dashboard] ${p.title}: token can't read ${unreadable} issue(s), so bugs can't be excluded. ` +
+        'Check the token has the full `repo` scope.'
+    );
+  }
+
   const update = project.statusUpdates.nodes[0];
   return {
     url: project.url || boardUrl(p),
@@ -93,55 +102,6 @@ async function fetchProject(p) {
     statusDate: update?.createdAt ?? project.updatedAt,
     statusSource: update ? 'update' : 'activity',
     status: update?.status ?? null,
-  };
-}
-
-// Substack uses public, unauthenticated endpoints only (published content).
-const UA = { 'User-Agent': 'Mozilla/5.0 (neiltaggart.me dashboard)' };
-
-async function getJson(url) {
-  const res = await fetch(url, { headers: UA });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.json();
-}
-
-// Follows nextCursor until exhausted; maxPages guards against a runaway loop.
-async function pageAll(baseUrl, maxPages = 100) {
-  const items = [];
-  let cursor = null;
-  for (let page = 0; page < maxPages; page++) {
-    const sep = baseUrl.includes('?') ? '&' : '?';
-    const j = await getJson(baseUrl + (cursor ? `${sep}cursor=${encodeURIComponent(cursor)}` : ''));
-    items.push(...(j.posts ?? j.items ?? []));
-    cursor = j.nextCursor;
-    if (!cursor) return items;
-  }
-  throw new Error(`more than ${maxPages} pages at ${baseUrl}`);
-}
-
-async function fetchSubstack() {
-  const posts = await pageAll(`${substack.url}/api/v1/archive?sort=new&limit=20`);
-  const articles = posts.filter((p) => p.type === 'newsletter');
-
-  let notes = 0;
-  let latestNote = null;
-  for (const { id } of substack.noteProfiles) {
-    const items = await pageAll(`https://substack.com/api/v1/reader/feed/profile/${id}?types%5B%5D=note`);
-    for (const it of items) {
-      const c = it.comment;
-      if (it.type !== 'comment' || c?.type !== 'feed' || c.user_id !== id) continue;
-      notes++;
-      if (!latestNote || c.date > latestNote) latestNote = c.date;
-    }
-  }
-
-  return {
-    url: substack.url,
-    articles: articles.length,
-    latestArticle: articles[0]?.post_date ?? null,
-    notes,
-    latestNote,
-    fetchedAt: new Date().toISOString(),
   };
 }
 
@@ -168,16 +128,7 @@ for (const p of dashboardProjects) {
   }
 }
 
-let substackStats = previous.substack ?? null;
-try {
-  substackStats = await fetchSubstack();
-  fetched++;
-  console.log(`[dashboard] Substack: ${substackStats.articles} articles, ${substackStats.notes} notes`);
-} catch (err) {
-  console.warn(`[dashboard] Substack: ${err.message}; keeping previous stats.`);
-}
-
 if (fetched > 0) {
-  const out = { generatedAt: new Date().toISOString(), projects, substack: substackStats };
+  const out = { generatedAt: new Date().toISOString(), projects };
   await writeFile(OUT, JSON.stringify(out, null, 2) + '\n');
 }

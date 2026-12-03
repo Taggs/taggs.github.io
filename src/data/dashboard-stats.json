@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T19:09:05.392Z",
+  "generatedAt": "2026-12-02T19:37:57.233Z",
   "projects": {
     "tradingbot": {
       "url": "https://github.com/users/Taggs/projects/7",
@@ -13,7 +13,7 @@
       "statusDate": "2026-11-25T14:47:27Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T19:08:52.971Z"
+      "fetchedAt": "2026-12-02T19:37:46.325Z"
     },
     "skyhunter": {
       "url": "https://github.com/users/Taggs/projects/6",
@@ -27,7 +27,7 @@
       "statusDate": "2026-12-02T10:55:20Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T19:08:56.021Z"
+      "fetchedAt": "2026-12-02T19:37:49.770Z"
     },
     "earth-ss2": {
       "url": "https://github.com/users/Taggs/projects/10",
@@ -38,10 +38,10 @@
       "done": 4,
       "bugs": 4,
       "bugsDone": 3,
-      "statusDate": "2026-12-02T19:02:13Z",
+      "statusDate": "2026-12-02T19:12:47Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T19:08:56.507Z"
+      "fetchedAt": "2026-12-02T19:37:50.560Z"
     },
     "truthscore": {
       "url": "https://github.com/orgs/TruthScore/projects/1",
@@ -55,7 +55,7 @@
       "statusDate": "2026-11-24T22:05:06Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T19:09:01.478Z"
+      "fetchedAt": "2026-12-02T19:37:55.086Z"
     },
     "verihome": {
       "url": "https://github.com/orgs/VeriHome/projects/2",
@@ -69,15 +69,7 @@
       "statusDate": "2026-12-02T19:03:20Z",
       "statusSource": "activity",
       "status": null,
-      "fetchedAt": "2026-12-02T19:09:04.310Z"
+      "fetchedAt": "2026-12-02T19:37:57.233Z"
     }
-  },
-  "substack": {
-    "url": "https://heuristix.substack.com",
-    "articles": 32,
-    "latestArticle": "2026-11-29T13:34:36.936Z",
-    "notes": 17,
-    "latestNote": "2026-12-01T09:20:41.880Z",
-    "fetchedAt": "2026-12-02T19:09:05.392Z"
   }
 }

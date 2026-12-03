@@ -99,15 +99,12 @@ export const dashboardProjects = [
   },
 ];
 
-// Substack: published article count comes from the publication archive;
-// Notes are counted across each listed profile (public Notes only).
+// Substack tile. Its counts come from src/data/substack-stats.json, written
+// daily from the VPS by scripts/substack-refresh.mjs (which holds the
+// publication URL and Notes profile IDs it counts).
 export const substack = {
   title: 'Heuristix',
   url: 'https://heuristix.substack.com',
-  noteProfiles: [
-    { id: 119906254, handle: 'neiltaggart' },
-    { id: 74583872, handle: 'heuristix1' },
-  ],
 };
 
 export function boardUrl(p) {
